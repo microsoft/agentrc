@@ -30,3 +30,6 @@ updates:
       - dependency-name: "github/gh-aw/*"
     cooldown:
       default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

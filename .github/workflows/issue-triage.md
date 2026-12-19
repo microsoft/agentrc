@@ -17,6 +17,8 @@ permissions:
   pull-requests: read
   copilot-requests: write
 
+runs-on: ubuntu-24.04
+
 concurrency:
   group: issue-triage-${{ github.event.issue.number }}
   cancel-in-progress: true
@@ -36,6 +38,8 @@ tools:
     - "safeoutputs set_issue_type"
 
 safe-outputs:
+  threat-detection:
+    runs-on: ubuntu-24.04
   add-labels:
     allowed:
       - bug

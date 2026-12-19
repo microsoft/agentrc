@@ -48,7 +48,7 @@ Use `strict.json` when you want the default readiness model but with no partial 
 format configuration, type checking, build and test scripts, and lockfiles. It also adds
 `rust-toolchain-pinned` and `rust-supply-chain` criteria.
 
-Run it from an AgentRC source checkout with Node.js 22 or newer:
+Run it from an AgentRC source checkout with Node.js 24.23.0:
 
 ```sh
 agentrc readiness /path/to/rust-repo --policy ./examples/policies/rust.mjs

@@ -21,6 +21,8 @@ permissions:
   pull-requests: read
   copilot-requests: write
 
+runs-on: ubuntu-24.04
+
 concurrency:
   group: ci-doctor-${{ github.event.workflow_run.id }}
   cancel-in-progress: true
@@ -30,6 +32,8 @@ max-daily-ai-credits: 500
 max-turns: 12
 
 safe-outputs:
+  threat-detection:
+    runs-on: ubuntu-24.04
   create-issue:
     title-prefix: "[CI failure] "
     labels: [ci-failure, automation, agentic-workflows]

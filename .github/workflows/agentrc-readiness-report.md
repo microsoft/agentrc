@@ -13,6 +13,8 @@ permissions:
   contents: read
   copilot-requests: write
 
+runs-on: ubuntu-24.04
+
 concurrency:
   group: agentrc-readiness-report
   cancel-in-progress: true
@@ -35,6 +37,8 @@ tools:
     - "safeoutputs noop"
 
 safe-outputs:
+  threat-detection:
+    runs-on: ubuntu-24.04
   create-issue:
     title-prefix: "[agentrc readiness] "
     labels: [automation, agentic-workflows]
@@ -46,9 +50,9 @@ safe-outputs:
 
 steps:
   - name: Setup Node.js
-    uses: actions/setup-node@v7
+    uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
     with:
-      node-version: 22
+      node-version-file: .nvmrc
       cache: npm
   - name: Install dependencies
     run: npm ci

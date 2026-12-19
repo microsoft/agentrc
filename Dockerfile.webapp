@@ -1,21 +1,20 @@
-FROM node:24-alpine AS deps
+FROM node:24.23.0-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 COPY packages/core/package.json ./packages/core/package.json
 COPY packages/core/src ./packages/core/src
-COPY webapp/backend/package.json ./webapp/backend/package.json
-COPY webapp/backend/package-lock.json ./webapp/backend/package-lock.json
+COPY webapp/backend/package.json webapp/backend/package-lock.json webapp/backend/.npmrc ./webapp/backend/
 RUN npm ci --ignore-scripts
 RUN cd ./webapp/backend && npm ci
 
-FROM node:24-alpine AS build
+FROM node:24.23.0-alpine AS build
 WORKDIR /app
 COPY --from=deps /app /app
 COPY webapp/backend/esbuild.config.js ./webapp/backend/esbuild.config.js
 COPY webapp/backend/src ./webapp/backend/src
 RUN cd ./webapp/backend && node esbuild.config.js
 
-FROM node:24-alpine
+FROM node:24.23.0-alpine
 RUN apk add --no-cache git
 WORKDIR /app/webapp/backend
 COPY webapp/backend/package.json ./package.json

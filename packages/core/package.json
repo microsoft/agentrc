@@ -8,5 +8,19 @@
     "./config": "./src/config.ts",
     "./services/*": "./src/services/*.ts",
     "./utils/*": "./src/utils/*.ts"
+  },
+  "engines": {
+    "node": "^24.23.0",
+    "npm": "^11.21.3"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.23.0"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "^11.21.3"
+    }
   }
 }

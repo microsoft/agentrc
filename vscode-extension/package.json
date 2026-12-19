@@ -10,7 +10,24 @@
     "url": "https://github.com/microsoft/agentrc.git"
   },
   "engines": {
+    "node": "^24.23.0",
+    "npm": "^11.21.3",
     "vscode": "^1.110.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.23.0"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "^11.21.3"
+    }
+  },
+  "allowScripts": {
+    "@vscode/vsce-sign@2.0.9": true,
+    "esbuild@0.28.1": true,
+    "keytar@7.9.0": true
   },
   "categories": [
     "Machine Learning",
