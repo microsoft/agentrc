@@ -35,7 +35,7 @@ CLI.
 
 ## Rust readiness policy
 
-`examples/policies/rust.mjs` is a self-contained `.mjs` module for Node.js 22 or newer. It replaces
+`examples/policies/rust.mjs` is a self-contained `.mjs` module for Node.js 24.23.0. It replaces
 six primary readiness criteria for pure Rust repositories—lint, format, type checking, build, test,
 and lockfile checks—and adds explicit toolchain-pinning and supply-chain-policy criteria. It uses
 fixed repository-relative probes, at most one 1 MiB-capped `Cargo.toml` content read, and no

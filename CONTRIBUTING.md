@@ -7,12 +7,18 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 ## Quick start
 
 1. Fork and clone the repo.
-2. Install dependencies: npm install
-3. Build locally: npm run build
-4. Run lint/typecheck/tests before opening a PR:
-   - npm run lint
-   - npm run typecheck
-   - npm run test
+2. Install and select Node.js 24.23.0: `nvm install && nvm use`
+3. Verify npm 11.21.3: `npm --version`
+4. Install dependencies: `npm ci`
+5. Build locally: `npm run build`
+6. Run lint/typecheck/tests before opening a PR:
+   - `npm run lint`
+   - `npm run typecheck`
+   - `npm run test`
+
+The checked-in `.npmrc` rejects incompatible engines and packages published
+within the last seven days. Dependency lifecycle scripts run only when their
+exact package version is approved in `allowScripts`.
 
 ## Development workflow
 
@@ -35,15 +41,15 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 
 All pull requests run the following required status checks before merge:
 
-| Job                   | What it verifies                                |
-| --------------------- | ----------------------------------------------- |
-| `lint`                | ESLint + Prettier (root)                        |
-| `lint-workflows`      | actionlint on all `.github/workflows/*.yml`     |
-| `lint-extension`      | ESLint (vscode-extension)                       |
-| `typecheck`           | TypeScript (root)                               |
-| `typecheck-extension` | TypeScript (vscode-extension)                   |
-| `test`                | Vitest (Node 22, Ubuntu + Windows)              |
-| `build`               | tsup build + CLI version assertion + ext bundle |
+| Job                   | What it verifies                                   |
+| --------------------- | -------------------------------------------------- |
+| `lint`                | ESLint + Prettier (root)                           |
+| `lint-workflows`      | actionlint on all `.github/workflows/*.yml`        |
+| `lint-extension`      | ESLint (vscode-extension)                          |
+| `typecheck`           | TypeScript (root)                                  |
+| `typecheck-extension` | TypeScript (vscode-extension)                      |
+| `test`                | Vitest (Node 24.23.0, Ubuntu 24.04 + Windows 2025) |
+| `build`               | tsup build + CLI version assertion + ext bundle    |
 
 To configure branch protection rules in GitHub:
 

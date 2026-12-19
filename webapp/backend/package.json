@@ -9,6 +9,25 @@
     "dev": "node --import tsx --env-file-if-exists=../.env --watch src/server.js",
     "test": "vitest run"
   },
+  "engines": {
+    "node": "^24.23.0",
+    "npm": "^11.21.3"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.23.0"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "^11.21.3"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.27.4": true,
+    "fsevents@2.3.3": true
+  },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.22.3",

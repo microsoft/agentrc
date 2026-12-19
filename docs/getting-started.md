@@ -4,7 +4,8 @@
 
 ## Prerequisites
 
-- **Node.js 22+**
+- **Node.js 24.23.0**
+- **npm 11.21.3**
 - **GitHub Copilot CLI** — bundled with the [VS Code Copilot Chat extension](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat). Run `copilot` → `/login` to authenticate.
 - **Git host auth** — GitHub: `gh` CLI or `GITHUB_TOKEN`/`GH_TOKEN` env var. Azure DevOps: `AZURE_DEVOPS_PAT` (or `AZDO_PAT`) env var.
 

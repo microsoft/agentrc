@@ -20,16 +20,23 @@ concurrency:
   group: webapp-ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   test-backend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "24"
+          node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: webapp/backend/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            webapp/backend/package-lock.json
       - name: Install root dependencies
         run: npm ci
       - name: Install backend dependencies
@@ -38,12 +45,14 @@ jobs:
         run: cd webapp/backend && npm test
 
   test-frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "24"
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: webapp/frontend/package-lock.json
       - name: Install frontend dependencies
@@ -52,12 +61,15 @@ jobs:
         run: cd webapp/frontend && npm test
 
   build-and-scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [test-backend, test-frontend]
     permissions:
+      contents: read
       security-events: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Build Docker image
         run: docker build -f Dockerfile.webapp -t agentrc-webapp:test .
       - name: Run Trivy vulnerability scanner

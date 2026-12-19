@@ -46,7 +46,7 @@ const buildOptions = {
   bundle: true,
   format: "cjs",
   platform: "node",
-  target: "node22",
+  target: "node24",
   outfile: "out/extension.js",
   // Keep Copilot SDK bundled: packaged extensions may not have node_modules at runtime.
   external: ["vscode"],

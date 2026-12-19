@@ -6,7 +6,7 @@ AgentRC commands return structured output and exit codes designed for CI pipelin
 
 ## Prerequisites
 
-- **Node.js 22+** on the runner
+- **Node.js 24.23.0** and **npm 11.21.3** on the runner
 - **Auth token** — GitHub: `GITHUB_TOKEN` or `GH_TOKEN`. Azure DevOps: `AZURE_DEVOPS_PAT` or `AZDO_PAT`.
 - **Copilot CLI** — required for `eval` (it calls the Copilot SDK). Not needed for `readiness`. See the [VS Code Copilot Chat extension](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) docs for installation.
 
@@ -38,14 +38,19 @@ Exits with code 1 if the pass rate is below 80%.
 name: AgentRC checks
 on: [pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   readiness:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
 
       - name: Check readiness
         run: npx github:microsoft/agentrc readiness --fail-level 3 --json
@@ -67,12 +72,12 @@ trigger:
   - main
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: ubuntu-24.04
 
 steps:
   - task: NodeTool@0
     inputs:
-      versionSpec: "22.x"
+      versionSpec: "24.23.0"
 
   - script: npx github:microsoft/agentrc readiness --fail-level 3 --json
     displayName: Check readiness

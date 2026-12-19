@@ -9,7 +9,10 @@ The AgentRC extension brings all CLI capabilities into VS Code with tree views, 
 The extension is not yet published to the Marketplace. Build from source:
 
 ```bash
-cd vscode-extension && npm install && node esbuild.mjs
+nvm use
+cd vscode-extension
+npm ci
+node esbuild.mjs
 ```
 
 Then press `F5` in VS Code to launch the Extension Development Host.
