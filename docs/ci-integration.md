@@ -34,6 +34,9 @@ Exits with code 1 if the pass rate is below 80%.
 
 ## GitHub Actions
 
+Commit an `.nvmrc` containing `24.23.0` before using this workflow so
+`actions/setup-node` selects AgentRC's required runtime.
+
 ```yaml
 name: AgentRC checks
 on: [pull_request]
